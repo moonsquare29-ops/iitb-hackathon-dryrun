@@ -1,0 +1,9 @@
+depot,ordered_wk,despatched_wk,mt_value_wk_lakh,status
+Alpha,1000,990,3.4,Final
+Bravo,800,790,2.2,Final
+Charlie,1300,1150,4.5,Final
+Delta,600,560,1.5,Provisional
+Echo,900,880,2.8,Final
+Foxtrot,700,690,1.9,Final
+Hotel,900,850,2.6,Final
+Network,6200,5910,18.9,Final
