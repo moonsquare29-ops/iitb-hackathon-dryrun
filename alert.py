@@ -123,8 +123,18 @@ def main(folder):
 
     os.makedirs("outputs", exist_ok=True)
     stamp = run_time.strftime("%Y%m%d_%H%M%S")
+    md = [f"# {subject}", "", f"**Run time:** {run_time:%d %b %Y, %H:%M} IST", "",
+          f"**Headline:** {len(below)} of {len(now)} depots below 95% QTD fill rate; rebate exposure **Rs {total_exp:.2f} lakh**.", "",
+          "| Depot below 95% | QTD fill rate | Rebate exposure (Rs L) |", "|---|---|---|"]
+    md += [f"| {d} | {fill(now[d]):.2f}% | {exposure[d]:.2f} |" for d in below]
+    md += [f"| **Total** | | **{total_exp:.2f}** |", "",
+           "**Changed this week:** " + (", ".join(sorted(crossed)) if crossed else "none"), "",
+           "**Data caveats**", ""] + [f"- {c}" for c in caveats] + ["",
+           f"**Status:** {status}", "", "**Self-checks**", "", "| Check | Result |", "|---|---|"]
+    md += [f"| {n} | {'PASS' if ok else 'FAIL'} |" for n, ok in checks]
+    md += ["", f"Alert word count: {words} (limit 150)", "", "## Alert text (email body)", "", "```", body, "```"]
     with open(f"outputs/alert_{stamp}.md", "w") as f:
-        f.write(body + "\n")
+        f.write("\n".join(md) + "\n")
     new_log = not os.path.exists("outputs/run_log.csv")
     with open("outputs/run_log.csv", "a", newline="") as f:
         w = csv.writer(f)
